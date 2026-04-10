@@ -1,0 +1,51 @@
+{
+  "name": "danmaku-app",
+  "version": "1.0.0",
+  "description": "Slack弾幕オーバーレイアプリ - ニコニコ動画風コメント流し",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:win": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --x64",
+    "build:mac": "electron-builder --mac --arm64"
+  },
+  "keywords": [
+    "danmaku",
+    "slack",
+    "overlay",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@slack/bolt": "^4.3.0",
+    "dotenv": "^16.4.0",
+    "node-emoji": "^2.2.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.0"
+  },
+  "build": {
+    "appId": "com.danmaku.overlay",
+    "productName": "Danmaku",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      ".env",
+      ".env.example"
+    ],
+    "win": {
+      "target": "dir",
+      "sign": null,
+      "signingHashAlgorithms": []
+    },
+    "mac": {
+      "target": "dir",
+      "category": "public.app-category.utilities",
+      "identity": null
+    }
+  }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>弾幕設定</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Sans CJK JP", "Noto Sans JP", "Segoe UI", "Meiryo", sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      color: #e94560;
+      border-bottom: 2px solid #e94560;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #0f3460;
+      background: linear-gradient(90deg, #e94560, #0f3460);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section {
+      background: #16213e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #0f3460;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #a0a0b0;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #0f3460;
+      border-radius: 8px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #e94560;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #555;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: #0f3460;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e94560;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .slider-value {
+      min-width: 50px;
+      text-align: right;
+      font-size: 14px;
+      color: #e94560;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #0f3460;
+      border-radius: 8px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: #e94560;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #e94560;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #c73e54;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #0f3460;
+      color: #e0e0e0;
+    }
+
+    .btn-secondary:hover {
+      background: #153a6e;
+      transform: translateY(-1px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+
+    .status.loading {
+      display: block;
+      background: rgba(52, 152, 219, 0.15);
+      color: #3498db;
+      border: 1px solid rgba(52, 152, 219, 0.3);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ 弾幕設定</h1>
+
+  <!-- Slack設定 -->
+  <div class="section">
+    <h2>🔗 Slack設定</h2>
+    <div class="form-group">
+      <label for="botToken">Bot Token（xoxb-）</label>
+      <input type="password" id="botToken" placeholder="xoxb-your-bot-token">
+    </div>
+    <div class="form-group">
+      <label for="appToken">App-Level Token（xapp-）</label>
+      <input type="password" id="appToken" placeholder="xapp-your-app-token">
+    </div>
+    <div class="form-group">
+      <label for="channelIds">監視チャンネルID（カンマ区切りで複数指定可能）</label>
+      <input type="text" id="channelIds" placeholder="C01XXXXXXXX,C02YYYYYYYY">
+    </div>
+    <button class="btn btn-secondary" id="testConnectionBtn">🔌 接続テスト</button>
+    <div class="status" id="connectionStatus"></div>
+  </div>
+
+  <!-- 表示設定 -->
+  <div class="section">
+    <h2>🎨 表示設定</h2>
+    <div class="form-group">
+      <label for="fontSize">フォントサイズ</label>
+      <div class="slider-group">
+        <input type="range" id="fontSize" min="20" max="72" value="36" step="1">
+        <span class="slider-value" id="fontSizeValue">36px</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="duration">アニメーション速度</label>
+      <div class="slider-group">
+        <input type="range" id="duration" min="5" max="15" value="8" step="0.5">
+        <span class="slider-value" id="durationValue">8秒</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="opacity">不透明度</label>
+      <div class="slider-group">
+        <input type="range" id="opacity" min="0.3" max="1.0" value="1.0" step="0.05">
+        <span class="slider-value" id="opacityValue">1.0</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="monitor">表示モニター</label>
+      <select id="monitor"></select>
+    </div>
+  </div>
+
+  <!-- ボタン -->
+  <div class="footer">
+    <button class="btn btn-secondary" id="cancelBtn">キャンセル</button>
+    <button class="btn btn-primary" id="saveBtn">💾 保存</button>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

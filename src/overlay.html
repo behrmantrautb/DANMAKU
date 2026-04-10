@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danmaku Overlay</title>
+  <style>
+    /* 背景を完全透明にする */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    /* 弾幕コンテナ */
+    #danmaku-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* 弾幕コメントの基本スタイル */
+    .danmaku-comment {
+      position: absolute;
+      white-space: nowrap;
+      pointer-events: none;
+      font-family: "Noto Sans CJK JP", "Noto Sans JP", "Takao Gothic", "VL Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+      font-weight: bold;
+      font-size: 36px;
+      color: #FFFFFF;
+      /* 4方向+対角の黒縁取りで視認性を確保 */
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0px -2px 0 #000,
+         0px  2px 0 #000,
+        -2px  0px 0 #000,
+         2px  0px 0 #000;
+      will-change: transform;
+    }
+
+    /* 流れるアニメーション */
+    @keyframes danmaku-flow {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-100vw - 100%));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="danmaku-container"></div>
+  <script src="overlay.js"></script>
+</body>
+</html>
